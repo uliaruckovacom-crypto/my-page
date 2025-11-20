@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя страница</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .lang-switch {
+            margin-bottom: 20px;
+        }
+        button {
+            padding: 6px 12px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lang-switch">
+        <button onclick="setLanguage('ru')">Русский ????</button>
+        <button onclick="setLanguage('en')">English ????</button>
+        <button onclick="setLanguage('es')">Espanol ????</button>
+    </div>
+
+    <h1 id="title"></h1>
+    <p id="content"></p>
+
+    <script>
+        const translations = {
+            ru: {
+                title: "Заголовок на русском",
+                content: `
+                    Здесь будет ВАША информация на русском языке.
+                    <br><br>
+                    Просто замените этот текст на нужный.
+                `
+            },
+            en: {
+                title: "Title in English",
+                content: `
+                    Here is YOUR information in English.
+                    <br><br>
+                    Just replace this text.
+                `
+            },
+            es: {
+                title: "Titulo en espanol",
+                content: `
+                    Aqui estara SU informacion en espanol.
+                    <br><br>
+                    Simplemente reemplace este texto.
+                `
+            }
+        };
+
+        function setLanguage(lang) {
+            document.getElementById("title").innerHTML = translations[lang].title;
+            document.getElementById("content").innerHTML = translations[lang].content;
+
+            // сохраняет язык при обновлении страницы
+            localStorage.setItem("pageLang", lang);
+        }
+
+        // загружаем сохранённый язык
+        const savedLang = localStorage.getItem("pageLang") || "ru";
+        setLanguage(savedLang);
+    </script>
+
+</body>
+</html>
